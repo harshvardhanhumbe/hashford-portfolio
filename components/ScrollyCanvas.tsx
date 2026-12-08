@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 
 export default function ScrollyCanvas() {
@@ -52,21 +52,7 @@ export default function ScrollyCanvas() {
     loadImages();
   }, []);
 
-  // 2. Draw the initial frame once loaded
-  useEffect(() => {
-    if (imagesLoaded && images.length > 0 && canvasRef.current) {
-      drawFrame(0);
-    }
-  }, [imagesLoaded, images]);
-
-  // 3. Reactively draw frames based on scroll
-  useMotionValueEvent(currentFrame, "change", (latest) => {
-    if (imagesLoaded) {
-      drawFrame(Math.round(latest));
-    }
-  });
-
-  const drawFrame = (index: number) => {
+  const drawFrame = useCallback((index: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     
@@ -106,7 +92,21 @@ export default function ScrollyCanvas() {
     );
     
     ctx.restore();
-  };
+  }, [images]);
+
+  // 2. Draw the initial frame once loaded
+  useEffect(() => {
+    if (imagesLoaded && images.length > 0 && canvasRef.current) {
+      drawFrame(0);
+    }
+  }, [imagesLoaded, images, drawFrame]);
+
+  // 3. Reactively draw frames based on scroll
+  useMotionValueEvent(currentFrame, "change", (latest) => {
+    if (imagesLoaded) {
+      drawFrame(Math.round(latest));
+    }
+  });
 
   // 4. Handle window resize
   useEffect(() => {
@@ -118,7 +118,7 @@ export default function ScrollyCanvas() {
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [imagesLoaded]);
+  }, [imagesLoaded, currentFrame, drawFrame]);
 
   return (
     <div ref={containerRef} className="h-[500vh] w-full bg-[#121212]">

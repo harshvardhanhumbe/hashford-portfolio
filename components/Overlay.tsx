@@ -13,6 +13,6 @@ export default function Overlay() {
  <div className="mt-8 flex gap-4 pointer-events-auto"><a href="#projects" className="px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-zinc-200">Explore my work</a><a href="#contact" className="px-6 py-3 rounded-full bg-white/10 border border-white/20 text-white">Contact</a></div>
  </motion.div>
  <motion.div style={{y:y2,opacity:o2}} className="absolute w-full max-w-7xl px-8"><h2 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight">Data Science<br/><span className="text-zinc-500">Engineering Student.</span><br/>Builder & Learner.</h2></motion.div>
- <motion.div style={{y:y3,opacity:o3}} className="absolute w-full max-w-7xl px-8 flex justify-end text-right"><div className="max-w-2xl"><h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight italic">"Learn deeply.<br/>Build boldly.<br/><span className="text-zinc-400 not-italic">Lead with purpose."</span></h2></div></motion.div>
+ <motion.div style={{y:y3,opacity:o3}} className="absolute w-full max-w-7xl px-8 flex justify-end text-right"><div className="max-w-2xl"><h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight italic">&ldquo;Learn deeply.<br/>Build boldly.<br/><span className="text-zinc-400 not-italic">Lead with purpose.&rdquo;</span></h2></div></motion.div>
  </div></div>;
 }
